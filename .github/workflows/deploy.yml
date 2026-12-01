@@ -1,0 +1,13 @@
+name: Deploy
+on:
+  push:
+    branches: [main, master]
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build y deploy
+        run: |
+          docker compose down || true
+          docker compose up -d --build
